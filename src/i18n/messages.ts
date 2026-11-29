@@ -92,7 +92,7 @@ const tr: typeof en = {
     inDevelopment: "Geliştirmede",
     education: "Eğitim",
     experience: "Deneyim",
-    cv: "Özgeçmiş",
+    cv: "CV",
     contact: "İletişim",
   },
   hero: {
