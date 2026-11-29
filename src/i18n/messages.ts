@@ -59,8 +59,9 @@ const en = {
   experience: { heading: "Experience" },
   cv: {
     heading: "CV",
-    text: "A one-page summary of my education, projects and skills.",
-    download: "Download CV (PDF)",
+    text: "A one-page summary of my education, projects and skills. It also links back to this site.",
+    view: "View CV (PDF)",
+    download: "Download",
   },
   contact: {
     heading: "Contact",
@@ -131,8 +132,9 @@ const tr: typeof en = {
   experience: { heading: "Deneyim" },
   cv: {
     heading: "Özgeçmiş",
-    text: "Eğitimim, projelerim ve becerilerimin tek sayfalık özeti.",
-    download: "Özgeçmişi indir (PDF)",
+    text: "Eğitimim, projelerim ve becerilerimin tek sayfalık özeti. İçinde bu siteye bağlantı da var.",
+    view: "Özgeçmişi görüntüle (PDF)",
+    download: "İndir",
   },
   contact: {
     heading: "İletişim",

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { profile } from "@/data/profile";
 import type { Locale } from "@/data/types";
 import { t } from "@/i18n/messages";
+import { cvPath, hasCv } from "@/lib/site";
 import { ThemeToggle } from "./ThemeToggle";
 
 type Props = { locale: Locale; sections: { id: string; label: string }[] };
@@ -33,6 +34,16 @@ export function Header({ locale, sections }: Props) {
         </nav>
         <div className="flex items-center gap-2">
           <ThemeToggle label={m.themeLabel} darkText={m.themeDark} lightText={m.themeLight} />
+          {hasCv() && (
+            <a
+              href={cvPath}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full bg-ink px-4 py-1 text-sm font-medium text-cream hover:bg-accent"
+            >
+              {m.cv}
+            </a>
+          )}
           <Link
             href={`/${other}`}
             lang={other}

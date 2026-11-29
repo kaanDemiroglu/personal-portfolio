@@ -1,4 +1,4 @@
-import { Download } from "lucide-react";
+import { Download, FileText } from "lucide-react";
 import type { Locale } from "@/data/types";
 import { t } from "@/i18n/messages";
 import { cvPath, hasCv } from "@/lib/site";
@@ -11,14 +11,25 @@ export function CvSection({ locale }: { locale: Locale }) {
   return (
     <Section id="cv" title={m.heading}>
       <p className="max-w-[62ch] text-lg">{m.text}</p>
-      <a
-        href={cvPath}
-        download
-        className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-cream hover:bg-accent hover:text-ink"
-      >
-        <Download size={18} aria-hidden="true" />
-        {m.download}
-      </a>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <a
+          href={cvPath}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-cream hover:bg-accent"
+        >
+          <FileText size={18} aria-hidden="true" />
+          {m.view}
+        </a>
+        <a
+          href={cvPath}
+          download
+          className="inline-flex items-center gap-2 rounded-full border-2 border-ink px-6 py-3 hover:bg-ink hover:text-cream"
+        >
+          <Download size={18} aria-hidden="true" />
+          {m.download}
+        </a>
+      </div>
     </Section>
   );
 }
