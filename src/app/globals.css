@@ -41,3 +41,50 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Hero: outlined display name, ink-splash intro, spotlight fill. */
+.outline-text {
+  /* Stroke is painted under a cream fill so the font's overlapping contours stay hidden. */
+  color: var(--cream);
+  -webkit-text-stroke: clamp(3px, 0.4vw, 5px) var(--ink);
+  paint-order: stroke fill;
+}
+
+.ink-fill {
+  color: var(--accent);
+  -webkit-text-stroke: 0;
+  -webkit-mask-image: radial-gradient(
+    circle 170px at var(--mx, -400px) var(--my, -400px),
+    #000 0%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle 170px at var(--mx, -400px) var(--my, -400px),
+    #000 0%,
+    transparent 100%
+  );
+}
+
+@media (pointer: coarse) {
+  .ink-fill {
+    display: none;
+  }
+}
+
+@keyframes ink-reveal {
+  from {
+    clip-path: circle(150% at 50% 58%);
+  }
+  to {
+    clip-path: circle(0% at 50% 58%);
+    visibility: hidden;
+  }
+}
+
+.ink-splash {
+  animation: ink-reveal 1.3s cubic-bezier(0.7, 0, 0.2, 1) 0.2s forwards;
+}
+
+.ink-splash-accent {
+  animation: ink-reveal 1.3s cubic-bezier(0.7, 0, 0.2, 1) 0.32s forwards;
+}

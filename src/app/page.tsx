@@ -1,13 +1,17 @@
-import { profile } from "@/data/profile";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { Hero } from "@/components/hero/Hero";
+import { ProjectCarousel } from "@/components/hero/ProjectCarousel";
+import { visibleProjects } from "@/data/projects";
 
-// Temporary placeholder: replaced by the hero in roadmap step 3.
 export default function Home() {
+  // The approved cut-out portrait lives in public/portrait.png (added after the outfit edit).
+  const hasPortrait = existsSync(join(process.cwd(), "public", "portrait.png"));
+
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
-      <h1 className="font-display text-6xl uppercase tracking-tight sm:text-8xl">
-        {profile.name}
-      </h1>
-      <p className="font-mono text-sm text-accent">{profile.headline.en}</p>
+    <main>
+      <Hero portraitSrc={hasPortrait ? "/portrait.png" : null} />
+      <ProjectCarousel projects={visibleProjects} />
     </main>
   );
 }
