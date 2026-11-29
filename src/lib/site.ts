@@ -7,12 +7,14 @@ import { t } from "@/i18n/messages";
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
-export const cvPath = "/cv/Kaan_Demiroglu_CV.pdf";
+/** One CV per language: the Turkish site links the Turkish CV, the English site the English one. */
+export const cvPath = (locale: Locale) =>
+  locale === "tr" ? "/cv/Kaan_Demiroglu_CV_TR.pdf" : "/cv/Kaan_Demiroglu_CV.pdf";
 
 const exists = (publicPath: string) => existsSync(join(process.cwd(), "public", publicPath));
 
-/** Approved CV copy (without phone number). Absent until added to public/cv/. */
-export const hasCv = () => exists(cvPath);
+/** Approved CV copies (without phone number) in public/cv/. A language without its file hides the CV UI. */
+export const hasCv = (locale: Locale) => exists(cvPath(locale));
 
 /** Sections that actually have content, in page order. Empty sections stay hidden. */
 export function navSections(locale: Locale) {
@@ -24,7 +26,7 @@ export function navSections(locale: Locale) {
     ...(inDevelopmentProjects.length > 0 ? [{ id: "in-development", label: n.inDevelopment }] : []),
     { id: "education", label: n.education },
     ...(experience.length > 0 ? [{ id: "experience", label: n.experience }] : []),
-    ...(hasCv() ? [{ id: "cv", label: n.cv }] : []),
+    ...(hasCv(locale) ? [{ id: "cv", label: n.cv }] : []),
     { id: "contact", label: n.contact },
   ];
 }

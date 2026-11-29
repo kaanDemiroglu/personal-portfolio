@@ -34,9 +34,9 @@ export function Header({ locale, sections }: Props) {
         </nav>
         <div className="flex items-center gap-2">
           <ThemeToggle label={m.themeLabel} darkText={m.themeDark} lightText={m.themeLight} />
-          {hasCv() && (
+          {hasCv(locale) && (
             <a
-              href={cvPath}
+              href={cvPath(locale)}
               target="_blank"
               rel="noreferrer"
               className="rounded-full bg-ink px-4 py-1 text-sm font-medium text-cream hover:bg-accent"

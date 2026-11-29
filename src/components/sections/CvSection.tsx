@@ -6,14 +6,14 @@ import { Section } from "./Section";
 
 /** Hidden until an approved CV (without phone number) is placed in public/cv/. */
 export function CvSection({ locale }: { locale: Locale }) {
-  if (!hasCv()) return null;
+  if (!hasCv(locale)) return null;
   const m = t(locale).cv;
   return (
     <Section id="cv" title={m.heading}>
       <p className="max-w-[62ch] text-lg">{m.text}</p>
       <div className="mt-6 flex flex-wrap gap-3">
         <a
-          href={cvPath}
+          href={cvPath(locale)}
           target="_blank"
           rel="noreferrer"
           className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-cream hover:bg-accent"
@@ -22,7 +22,7 @@ export function CvSection({ locale }: { locale: Locale }) {
           {m.view}
         </a>
         <a
-          href={cvPath}
+          href={cvPath(locale)}
           download
           className="inline-flex items-center gap-2 rounded-full border-2 border-ink px-6 py-3 hover:bg-ink hover:text-cream"
         >
