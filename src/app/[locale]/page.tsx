@@ -2,16 +2,15 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Hero } from "@/components/hero/Hero";
-import { ProjectCarousel } from "@/components/hero/ProjectCarousel";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { CvSection } from "@/components/sections/CvSection";
 import { Education } from "@/components/sections/Education";
 import { Experience } from "@/components/sections/Experience";
+import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { InDevelopment } from "@/components/sections/InDevelopment";
 import { Skills } from "@/components/sections/Skills";
 import { profile } from "@/data/profile";
-import { releasedProjects } from "@/data/projects";
 import { isLocale } from "@/i18n";
 import { t } from "@/i18n/messages";
 import { navSections, siteUrl } from "@/lib/site";
@@ -42,7 +41,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         <Hero locale={locale} />
         <About locale={locale} />
         <Skills locale={locale} />
-        <ProjectCarousel projects={releasedProjects} locale={locale} />
+        <ProjectsSection locale={locale} />
         <InDevelopment locale={locale} />
         <Education locale={locale} />
         <Experience locale={locale} />

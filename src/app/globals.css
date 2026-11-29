@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* `dark:` utilities follow the data-theme attribute set on <html>. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
 /* Design tokens (provisional until the Elias hero template is added). */
 :root {
   --cream: #f4efe6;
@@ -7,6 +10,15 @@
   --ink-soft: #4a443d;
   --accent: #ff5b1f;
   --line: rgba(20, 18, 16, 0.14);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --cream: #14110f;
+  --ink: #f4efe6;
+  --ink-soft: #b9afa2;
+  --accent: #ff6a33;
+  --line: rgba(244, 239, 230, 0.18);
 }
 
 @theme inline {
