@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { MapPin } from "lucide-react";
 import { profile } from "@/data/profile";
 import type { Locale } from "@/data/types";
@@ -8,13 +9,18 @@ import { t } from "@/i18n/messages";
 import { Portrait } from "./Portrait";
 import { TypedNote } from "./TypedNote";
 
-type Props = { locale?: Locale; portraitSrc: string | null };
+type Props = { locale: Locale; portraitSrc: string | null };
 
-export function Hero({ locale = "en", portraitSrc }: Props) {
+export function Hero({ locale, portraitSrc }: Props) {
   const m = t(locale).hero;
   const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
   const [first, ...rest] = profile.name.toLocaleUpperCase("tr-TR").split(" ");
   const last = rest.join(" ");
+
+  // One scroll effect: the name drifts down behind the portrait. No scroll-jacking.
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const nameY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 120]);
 
   function onPointerMove(e: React.PointerEvent) {
     if (e.pointerType !== "mouse" || !ref.current) return;
@@ -36,7 +42,7 @@ export function Hero({ locale = "en", portraitSrc }: Props) {
       ref={ref}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
-      className="relative flex min-h-svh flex-col overflow-hidden px-5 pt-6 sm:px-10"
+      className="relative flex min-h-[calc(100svh-6rem)] flex-col overflow-hidden px-5 pt-6 sm:px-10 md:min-h-[calc(100svh-4rem)]"
     >
       <div className="ink-splash pointer-events-none fixed inset-0 z-50 bg-ink" aria-hidden="true" />
       <div className="ink-splash-accent pointer-events-none fixed inset-0 z-40 bg-accent" aria-hidden="true" />
@@ -46,7 +52,11 @@ export function Hero({ locale = "en", portraitSrc }: Props) {
         {profile.location}
       </p>
 
-      <h1 className="relative z-0 mt-[6svh] select-none" aria-label={profile.name}>
+      <motion.h1
+        style={{ y: nameY }}
+        className="relative z-0 mt-[4svh] select-none"
+        aria-label={profile.name}
+      >
         <span aria-hidden="true" className="relative block">
           <span className={`${nameClass} outline-text`}>{first}</span>
           <span className={`${nameClass} outline-text`}>{last}</span>
@@ -55,9 +65,9 @@ export function Hero({ locale = "en", portraitSrc }: Props) {
             <span className={nameClass}>{last}</span>
           </span>
         </span>
-      </h1>
+      </motion.h1>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex h-[68svh] justify-center">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex h-[82%] justify-center">
         <Portrait src={portraitSrc} alt={m.portraitAlt} />
       </div>
 

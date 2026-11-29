@@ -37,7 +37,7 @@ function Cover({ project, locale }: { project: Project; locale: Locale }) {
   );
 }
 
-export function ProjectCarousel({ projects, locale = "en" }: { projects: Project[]; locale?: Locale }) {
+export function ProjectCarousel({ projects, locale }: { projects: Project[]; locale: Locale }) {
   const m = t(locale).projects;
   const [index, setIndex] = useState(0);
   const n = projects.length;
@@ -49,8 +49,12 @@ export function ProjectCarousel({ projects, locale = "en" }: { projects: Project
   const active = ((index % n) + n) % n;
 
   return (
-    <section aria-labelledby="projects-heading" className="px-5 py-20 sm:px-10">
-      <h2 id="projects-heading" className="font-display text-4xl sm:text-6xl">
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="scroll-mt-28 border-t border-line px-5 py-20 sm:px-10 md:scroll-mt-16"
+    >
+      <h2 id="projects-heading" className="font-display text-4xl sm:text-5xl">
         {m.heading}
       </h2>
 
