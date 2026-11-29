@@ -10,7 +10,7 @@ Last updated: 2026-11-29 (evening). Source of truth for requirements is `SPEC.md
 | 3. Hero | Done. Portrait was added, then removed from the hero at the owner's request |
 | 4. Sections, TR/EN | Done |
 | 5. SEO, a11y | Done. 3D/perf polish: basics only, no Lighthouse run yet |
-| 6. GitHub profile cleanup | Not started (each change needs owner approval) |
+| 6. GitHub profile cleanup | Mostly done: profile README repo, profile fields, pins, topics, private contributions on. The portfolio repo gets a real README and then goes public (owner approved) |
 | 7. Vercel deploy, CV | Done (live). CV added to the site (header button + section) |
 
 `main` holds the full site. Repo: private `kaanDemiroglu/personal-portfolio`. Live on Vercel (project `personal-portfolio`, personal account): https://personal-portfolio-kaan.vercel.app (short, readable address added as a project domain; `personal-portfolio.vercel.app` is taken by someone else). The older alias `personal-portfolio-khaki-mu-88.vercel.app` and `kaandemiroglu.vercel.app` also work; the `*-kd-edcd.vercel.app` aliases sit behind Vercel Authentication. `NEXT_PUBLIC_SITE_URL` is set for production; update it if a custom domain is added.
@@ -32,7 +32,7 @@ Last updated: 2026-11-29 (evening). Source of truth for requirements is `SPEC.md
 - Next 16.4 runs with Cache Components: do not use `dynamicParams` or `new Date()` in prerendered components (build fails). Invalid locales return 404 via `notFound()`.
 - Outlined name uses `paint-order: stroke fill` over a cream fill to hide the font's overlapping contours.
 - Intro ink splash is pure CSS (works without JS). Headless screenshots can catch its first frame, so wait for `animation` to finish before judging.
-- `FAL_KEY` lives only in `.env.local` (git-ignored). `.env.example` documents `FAL_KEY` and `NEXT_PUBLIC_SITE_URL` with empty values.
+- `.env.example` documents only `NEXT_PUBLIC_SITE_URL` (the site no longer uses any API key). A leftover `FAL_KEY` may still sit in the git-ignored `.env.local`; it is not needed.
 - Repo settings: squash merge only, branch deleted after merge. Branch protection not enabled.
 
 ## Open items (owner)
