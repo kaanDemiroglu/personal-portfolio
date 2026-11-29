@@ -131,7 +131,7 @@ const tr: typeof en = {
   education: { heading: "Eğitim" },
   experience: { heading: "Deneyim" },
   cv: {
-    heading: "Özgeçmiş",
+    heading: "CV",
     text: "Eğitimim, projelerim ve becerilerimin tek sayfalık özeti. İçinde bu siteye bağlantı da var.",
     view: "Özgeçmişi görüntüle (PDF)",
     download: "İndir",
