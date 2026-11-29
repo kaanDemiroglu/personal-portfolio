@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+
+# build output
+.next/
+out/
+dist/
+build/
+.vercel/
+
+# secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+.claude/settings.local.json
+
+# logs
+*.log
+npm-debug.log*
+
+# private references: never published
+docs/
+Kaan_Demiroglu_CV.pdf
+Ekran Resmi*
+Screenshot*
+.playwright-mcp/
+
+# generated image working files (only approved finals go to public/)
+tmp/
