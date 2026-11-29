@@ -3,12 +3,19 @@ import type { Localized } from "./types";
 export type Project = {
   slug: string;
   title: string;
-  summary: Localized;
+  /** What it is, in one line (the "first glance" sentence). */
+  tagline: Localized;
+  /** Who it is made for. */
+  audience: Localized;
+  /** What it does: 3-5 short, verified points. */
+  features: Localized[];
+  /** Honest limits worth knowing before using it. */
+  caveat?: Localized;
   tech: string[];
-  /** "released" = finished and usable; "in-development" = still being built (shown in its own section). */
+  /** "released" = finished and usable; "in-development" = still being built (own section). */
   status: "released" | "in-development";
-  /** Short note on how far an in-development project is. */
-  progress?: Localized;
+  /** Short status text shown as a badge, e.g. "Live" or "Phase 3 in progress". */
+  statusLabel: Localized;
   /** Private repositories are never linked; only an approved description is shown. */
   visibility: "public" | "private";
   repoUrl?: string;
@@ -20,18 +27,29 @@ export type Project = {
   approved: boolean;
 };
 
-// Descriptions come from each repository's README/notes. No source code, keys or business data.
-// Athlevo repositories are excluded on purpose (team project).
+// Content comes from each repository's README/notes and was checked against its code.
+// No source code, keys or business data. Athlevo repositories are excluded on purpose (team project).
 export const projects: Project[] = [
   {
     slug: "konts-website",
     title: "KONT'S website",
-    summary: {
-      en: "A promotional website for KONT'S, a jewelry store in Kuşadası. It presents the collections, blog posts and how to find the store.",
-      tr: "Kuşadası'ndaki KONT'S kuyumcusu için tanıtım sitesi. Koleksiyonları, blog yazılarını ve mağazaya ulaşım bilgisini sunar.",
+    tagline: {
+      en: "A website for a jewelry store in Kuşadası, where customers browse rings, diamonds and gold jewelry.",
+      tr: "Kuşadası'ndaki bir kuyumcu mağazası için, müşterilerin alyans, pırlanta ve altın takıya göz attığı web sitesi.",
     },
+    audience: {
+      en: "Customers of the store who want to see the collections and find the shop.",
+      tr: "Koleksiyonları görmek ve mağazayı bulmak isteyen müşteriler.",
+    },
+    features: [
+      { en: "Collection pages with product photos", tr: "Ürün fotoğraflı koleksiyon sayfaları" },
+      { en: "Store directions, contact page and a WhatsApp button", tr: "Mağaza yol tarifi, iletişim sayfası ve WhatsApp düğmesi" },
+      { en: "About, FAQ and trust pages", tr: "Hakkında, SSS ve güven sayfaları" },
+      { en: "Smooth page animations", tr: "Akıcı sayfa animasyonları" },
+    ],
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     status: "released",
+    statusLabel: { en: "Live", tr: "Yayında" },
     visibility: "private",
     liveUrl: "https://konts-website.vercel.app",
     image: {
@@ -43,12 +61,23 @@ export const projects: Project[] = [
   {
     slug: "cabbarhale-website",
     title: "Hale Cabbar coaching site",
-    summary: {
-      en: "An online fitness coaching website for Hale Cabbar, a coach for women. It has coaching packages, a recipe e-book, success stories, a free guide form and the required legal pages.",
-      tr: "Kadınlara yönelik online fitness koçu Hale Cabbar için koçluk sitesi. Koçluk paketleri, tarif e-kitabı, başarı hikâyeleri, ücretsiz rehber formu ve yasal sayfalar içerir.",
+    tagline: {
+      en: "A website for an online fitness coach who works one-to-one with women.",
+      tr: "Kadınlarla birebir çalışan bir online fitness koçu için web sitesi.",
     },
+    audience: {
+      en: "Women looking for personal online fitness coaching.",
+      tr: "Kişiye özel online fitness koçluğu arayan kadınlar.",
+    },
+    features: [
+      { en: "Five coaching packages, each with its own page", tr: "Her biri kendi sayfasına sahip beş koçluk paketi" },
+      { en: "Recipe e-book page and success stories", tr: "Tarif e-kitabı sayfası ve başarı hikâyeleri" },
+      { en: "Free guide sign-up form and a contact page", tr: "Ücretsiz rehber formu ve iletişim sayfası" },
+      { en: "Cookie consent and the required legal pages", tr: "Çerez onayı ve gerekli yasal sayfalar" },
+    ],
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     status: "released",
+    statusLabel: { en: "Live", tr: "Yayında" },
     visibility: "private",
     liveUrl: "https://cabbarhale-website.vercel.app",
     image: {
@@ -60,12 +89,28 @@ export const projects: Project[] = [
   {
     slug: "secure-my-mac",
     title: "secure-my-mac",
-    summary: {
-      en: "A local tamper alarm for a MacBook left alone for a short time in a public place. It sounds an alarm when the laptop is lifted and can notify you by iMessage. It does not physically prevent theft.",
-      tr: "Halka açık yerde kısa süre yalnız bırakılan MacBook için yerel bir kurcalama alarmı. Bilgisayar kaldırılınca alarm çalar ve iMessage ile haber verebilir. Hırsızlığı fiziksel olarak önlemez.",
+    tagline: {
+      en: "A Mac app that sounds an alarm if someone lifts your MacBook while you step away.",
+      tr: "Kısa süre uzaklaştığında biri MacBook'unu kaldırırsa alarm çalan bir Mac uygulaması.",
     },
-    tech: ["Swift", "macOS"],
+    audience: {
+      en: "People who leave a MacBook alone for a short time in a public place, for example in a café.",
+      tr: "MacBook'unu halka açık yerde kısa süre yalnız bırakan kişiler, örneğin bir kafede.",
+    },
+    features: [
+      { en: "Detects the laptop being lifted with the real motion sensor", tr: "Bilgisayarın kaldırılmasını gerçek hareket sensörüyle algılar" },
+      { en: "A PIN turns the protection off", tr: "Korumayı bir PIN kapatır" },
+      { en: "Loud alarm, with the volume locked while it rings", tr: "Çalarken sesi kilitli, yüksek sesli alarm" },
+      { en: "iMessage alert, and you can silence it by replying from your iPhone", tr: "iMessage ile haber verir, iPhone'dan yanıt vererek susturabilirsin" },
+      { en: "Turkish and English interface", tr: "Türkçe ve İngilizce arayüz" },
+    ],
+    caveat: {
+      en: "It does not physically prevent theft. It relies on an undocumented Apple interface, so it may not work on every Mac. Tested on a MacBook Pro M2 Pro.",
+      tr: "Hırsızlığı fiziksel olarak önlemez. Belgelenmemiş bir Apple arayüzüne dayanır, bu yüzden her Mac'te çalışmayabilir. MacBook Pro M2 Pro üzerinde denendi.",
+    },
+    tech: ["Swift", "SwiftUI", "macOS"],
     status: "released",
+    statusLabel: { en: "Working, tested on one Mac", tr: "Çalışıyor, bir Mac'te denendi" },
     visibility: "public",
     repoUrl: "https://github.com/kaanDemiroglu/secure-my-mac",
     approved: true,
@@ -73,61 +118,105 @@ export const projects: Project[] = [
   {
     slug: "dodge-the-blocks",
     title: "dodge-the-blocks",
-    summary: {
-      en: "A browser game made for the course NMED 3203, Interactive Media Applications. Slide a square to catch rewards and dodge the rest while everything falls faster the longer you survive.",
-      tr: "NMED 3203 Etkileşimli Medya Uygulamaları dersi için yapılmış bir tarayıcı oyunu. Ödülleri yakalamak ve diğerlerinden kaçmak için bir kareyi kaydırırsın; hayatta kaldıkça her şey hızlanır.",
+    tagline: {
+      en: "A browser game: slide a square to catch rewards and dodge everything else while the game keeps getting faster.",
+      tr: "Bir tarayıcı oyunu: ödülleri yakalamak ve diğer her şeyden kaçmak için bir kareyi kaydırırsın, oyun giderek hızlanır.",
     },
+    audience: {
+      en: "Made for the course NMED 3203, Interactive Media Applications. Anyone can play it.",
+      tr: "NMED 3203 Etkileşimli Medya Uygulamaları dersi için yapıldı. Herkes oynayabilir.",
+    },
+    features: [
+      { en: "Rewards such as an extra life, a shield and slowed time", tr: "Ekstra can, kalkan ve yavaşlatılmış zaman gibi ödüller" },
+      { en: "Bad items such as reversed controls and double speed", tr: "Ters kontrol ve çift hız gibi kötü eşyalar" },
+      { en: "Everything falls faster every 10 seconds", tr: "Her 10 saniyede her şey daha hızlı düşer" },
+      { en: "Normal and Fast modes, keyboard and touch controls", tr: "Normal ve Hızlı modlar, klavye ve dokunmatik kontroller" },
+    ],
     tech: ["JavaScript", "HTML canvas", "CSS"],
     status: "released",
+    statusLabel: { en: "Playable locally, not online yet", tr: "Yerelde oynanıyor, henüz çevrimiçi değil" },
     visibility: "public",
     repoUrl: "https://github.com/kaanDemiroglu/dodge-the-blocks",
     approved: true,
   },
   {
-    slug: "konts-ikas-theme",
-    title: "KONT'S ikas theme",
-    summary: {
-      en: "A custom storefront theme for KONT'S on the ikas e-commerce platform. Product, cart, account and blog pages are built.",
-      tr: "KONT'S için ikas e-ticaret platformunda özel mağaza teması. Ürün, sepet, hesap ve blog sayfaları hazır.",
+    slug: "randevum-app",
+    title: "Randevum",
+    tagline: {
+      en: "A web app where a business creates its own online booking page, so customers can book a time slot.",
+      tr: "Bir işletmenin kendi online randevu sayfasını oluşturduğu, müşterilerin saat seçip randevu aldığı web uygulaması.",
     },
-    tech: ["Preact", "TypeScript", "ikas Code Components"],
+    audience: {
+      en: "Small businesses such as barbers, beauty salons and sports fields.",
+      tr: "Berber, güzellik salonu ve halı saha gibi küçük işletmeler.",
+    },
+    features: [
+      { en: "Business sign-up, login and first-time setup (done)", tr: "İşletme kaydı, girişi ve ilk kurulum (tamam)" },
+      { en: "Services, weekly working hours and days off (done)", tr: "Hizmetler, haftalık çalışma saatleri ve kapalı günler (tamam)" },
+      { en: "Availability engine that prevents double bookings (in progress)", tr: "Çift randevuyu engelleyen müsaitlik motoru (sürüyor)" },
+      { en: "Public booking page for customers (not started)", tr: "Müşteriler için herkese açık randevu sayfası (başlanmadı)" },
+    ],
+    caveat: {
+      en: "There is no public demo yet.",
+      tr: "Henüz herkese açık bir demo yok.",
+    },
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Vitest"],
     status: "in-development",
-    progress: {
-      en: "Running on a development store, not live yet",
-      tr: "Geliştirme mağazasında çalışıyor, henüz canlıda değil",
-    },
+    statusLabel: { en: "Phase 3 in progress", tr: "3. faz sürüyor" },
     visibility: "private",
     approved: true,
   },
   {
-    slug: "randevum-app",
-    title: "Randevum",
-    summary: {
-      en: "A web app where businesses such as barbers, beauty salons and sports fields create their own online booking pages. Sign-up, setup and working hours are done.",
-      tr: "Berber, güzellik salonu ve halı saha gibi işletmelerin kendi online randevu sayfalarını oluşturduğu web uygulaması. Kayıt, kurulum ve çalışma saatleri tamam.",
+    slug: "konts-ikas-theme",
+    title: "KONT'S ikas theme",
+    tagline: {
+      en: "A custom online-store theme for KONT'S on the ikas e-commerce platform.",
+      tr: "KONT'S için ikas e-ticaret platformunda özel bir online mağaza teması.",
     },
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Vitest"],
+    audience: {
+      en: "Customers shopping in the KONT'S online store.",
+      tr: "KONT'S online mağazasından alışveriş yapan müşteriler.",
+    },
+    features: [
+      { en: "Home page with a scroll-driven video hero and featured products", tr: "Kaydırmayla ilerleyen video girişi ve öne çıkan ürünlerle ana sayfa" },
+      { en: "Product pages with variants, cart and an \"ask on WhatsApp\" button", tr: "Varyantlı ürün sayfaları, sepet ve \"WhatsApp'tan sor\" düğmesi" },
+      { en: "Login, sign-up, order and address pages", tr: "Giriş, kayıt, sipariş ve adres sayfaları" },
+      { en: "Blog, contact and policy pages", tr: "Blog, iletişim ve politika sayfaları" },
+    ],
+    caveat: {
+      en: "It runs on a development store and has not been installed on the real store yet.",
+      tr: "Geliştirme mağazasında çalışıyor, henüz gerçek mağazaya kurulmadı.",
+    },
+    tech: ["Preact", "TypeScript", "ikas Code Components"],
     status: "in-development",
-    progress: {
-      en: "Phase 3 in progress: the availability engine",
-      tr: "3. faz sürüyor: müsaitlik motoru",
-    },
+    statusLabel: { en: "On a development store", tr: "Geliştirme mağazasında" },
     visibility: "private",
     approved: true,
   },
   {
     slug: "prism-ai",
     title: "PRISM AI",
-    summary: {
-      en: "A marketing and content studio for physical products, built around Gemini and fal.ai. Product photo analysis with Gemini works.",
-      tr: "Fiziksel ürünler için Gemini ve fal.ai destekli pazarlama ve içerik stüdyosu. Gemini ile ürün fotoğrafı analizi çalışıyor.",
+    tagline: {
+      en: "A studio that looks at a product photo and helps create marketing content for it.",
+      tr: "Ürün fotoğrafına bakıp onun için pazarlama içeriği üretmeye yardım eden bir stüdyo.",
     },
-    tech: ["Next.js", "TypeScript", "Gemini API"],
+    audience: {
+      en: "Anyone selling physical products who needs product details and marketing material.",
+      tr: "Fiziksel ürün satan ve ürün bilgisine ile pazarlama materyaline ihtiyaç duyan herkes.",
+    },
+    features: [
+      { en: "Upload a product photo and get it analyzed by Gemini (works)", tr: "Ürün fotoğrafı yükle, Gemini analiz etsin (çalışıyor)" },
+      { en: "Fields are editable and you mark them as verified; unclear ones are left empty, not guessed", tr: "Alanlar düzenlenebilir ve doğrulandı diye işaretlenir; belirsiz olanlar tahmin edilmez, boş kalır" },
+      { en: "Cost controls: image resizing, caching and a rate limit", tr: "Maliyet önlemleri: görsel küçültme, önbellek ve hız sınırı" },
+      { en: "Campaign generation with fal.ai (not connected yet)", tr: "fal.ai ile kampanya üretimi (henüz bağlı değil)" },
+    ],
+    caveat: {
+      en: "The campaign sections are still samples.",
+      tr: "Kampanya bölümleri hâlâ örnek.",
+    },
+    tech: ["Next.js", "TypeScript", "Gemini API", "Zod"],
     status: "in-development",
-    progress: {
-      en: "Stage 2: campaign generation and fal.ai are not connected yet",
-      tr: "2. aşama: kampanya üretimi ve fal.ai henüz bağlı değil",
-    },
+    statusLabel: { en: "Stage 2: product analysis", tr: "2. aşama: ürün analizi" },
     visibility: "private",
     approved: true,
   },

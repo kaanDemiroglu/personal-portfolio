@@ -2,6 +2,7 @@ import Link from "next/link";
 import { profile } from "@/data/profile";
 import type { Locale } from "@/data/types";
 import { t } from "@/i18n/messages";
+import { ThemeToggle } from "./ThemeToggle";
 
 type Props = { locale: Locale; sections: { id: string; label: string }[] };
 
@@ -30,15 +31,18 @@ export function Header({ locale, sections }: Props) {
         <nav aria-label={m.label} className="hidden items-center gap-7 text-sm md:flex">
           {links}
         </nav>
-        <Link
-          href={`/${other}`}
-          lang={other}
-          hrefLang={other}
-          aria-label={m.switchLabel}
-          className="rounded-full border-2 border-ink px-3 py-1 text-sm font-medium hover:bg-ink hover:text-cream"
-        >
-          {other.toUpperCase()}
-        </Link>
+        <div className="flex items-center gap-2">
+          <ThemeToggle label={m.themeLabel} darkText={m.themeDark} lightText={m.themeLight} />
+          <Link
+            href={`/${other}`}
+            lang={other}
+            hrefLang={other}
+            aria-label={m.switchLabel}
+            className="rounded-full border-2 border-ink px-3 py-1 text-sm font-medium hover:bg-ink hover:text-cream"
+          >
+            {other.toUpperCase()}
+          </Link>
+        </div>
       </div>
       {/* Mobile: the same links as a scrollable row, no menu script needed. */}
       <nav aria-label={m.label} className="flex gap-6 overflow-x-auto px-5 pb-3 text-sm md:hidden">
