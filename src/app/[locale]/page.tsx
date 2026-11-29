@@ -8,12 +8,13 @@ import { Contact } from "@/components/sections/Contact";
 import { CvSection } from "@/components/sections/CvSection";
 import { Education } from "@/components/sections/Education";
 import { Experience } from "@/components/sections/Experience";
+import { InDevelopment } from "@/components/sections/InDevelopment";
 import { Skills } from "@/components/sections/Skills";
 import { profile } from "@/data/profile";
-import { visibleProjects } from "@/data/projects";
+import { releasedProjects } from "@/data/projects";
 import { isLocale } from "@/i18n";
 import { t } from "@/i18n/messages";
-import { navSections, portraitSrc, siteUrl } from "@/lib/site";
+import { navSections, siteUrl } from "@/lib/site";
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
@@ -38,10 +39,11 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       />
       <Header locale={locale} sections={navSections(locale)} />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
-        <Hero locale={locale} portraitSrc={portraitSrc()} />
+        <Hero locale={locale} />
         <About locale={locale} />
         <Skills locale={locale} />
-        <ProjectCarousel projects={visibleProjects} locale={locale} />
+        <ProjectCarousel projects={releasedProjects} locale={locale} />
+        <InDevelopment locale={locale} />
         <Education locale={locale} />
         <Experience locale={locale} />
         <CvSection locale={locale} />
