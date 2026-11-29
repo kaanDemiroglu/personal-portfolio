@@ -13,7 +13,7 @@ Last updated: 2026-11-29 (evening). Source of truth for requirements is `SPEC.md
 | 6. GitHub profile cleanup | Not started (each change needs owner approval) |
 | 7. Vercel deploy, CV | Done (live). CV added to the site (header button + section) |
 
-`main` holds the full site. Repo: private `kaanDemiroglu/personal-portfolio`. Live on Vercel (project `personal-portfolio`, personal account): https://personal-portfolio-khaki-mu-88.vercel.app (the only public alias; the other `*-kd-edcd.vercel.app` aliases sit behind Vercel Authentication). `NEXT_PUBLIC_SITE_URL` is set for production; update it if a custom domain is added.
+`main` holds the full site. Repo: private `kaanDemiroglu/personal-portfolio`. Live on Vercel (project `personal-portfolio`, personal account): https://personal-portfolio-kaan.vercel.app (short, readable address added as a project domain; `personal-portfolio.vercel.app` is taken by someone else). The older alias `personal-portfolio-khaki-mu-88.vercel.app` and `kaandemiroglu.vercel.app` also work; the `*-kd-edcd.vercel.app` aliases sit behind Vercel Authentication. `NEXT_PUBLIC_SITE_URL` is set for production; update it if a custom domain is added.
 
 ## Decisions
 - Routes are `/en` and `/tr`; `src/proxy.ts` redirects `/` by `Accept-Language` (Next 16 calls middleware "proxy").
@@ -24,7 +24,7 @@ Last updated: 2026-11-29 (evening). Source of truth for requirements is `SPEC.md
 - Released: KONT'S website, Hale Cabbar coaching site (both live on Vercel, with screenshots), secure-my-mac, dodge-the-blocks. In development: KONT'S ikas theme (dev store only), Randevum (phase 3), PRISM AI (stage 2).
 - The Hale Cabbar screenshot shows the coach herself (her own public site). Remove `image` in `projects.ts` if she should not appear.
 - Skills page states openly which stacks are hand-written (Java, C, C++, Git, GitHub) and which are AI-assisted (TypeScript, Next.js, Tailwind, Swift, Kotlin).
-- Phone number is never published. The site CV (`public/cv/Kaan_Demiroglu_CV.pdf`) was rebuilt from the same text without the phone number, plus a "Portfolio Website" section with the short site link. It was checked with PDFKit (no phone in the text layer). A copy with the phone number and the site link for job applications is kept in the git-ignored `docs/Kaan_Demiroglu_CV_with-site-link.pdf`. The original private CV at the repo root is untouched and still git-ignored (`.gitignore` now ignores only `/Kaan_Demiroglu_CV.pdf`, so the `public/cv/` copy can be tracked).
+- Phone number is never published. The site CV (`public/cv/Kaan_Demiroglu_CV.pdf`) was rebuilt from the same text without the phone number, plus a "Portfolio Website" section with the short site link (`personal-portfolio-kaan.vercel.app`). It was checked with PDFKit (no phone in the text layer). A copy with the phone number and the site link for job applications is kept in the git-ignored `docs/Kaan_Demiroglu_CV_with-site-link.pdf`. The original private CV at the repo root is untouched and still git-ignored (`.gitignore` now ignores only `/Kaan_Demiroglu_CV.pdf`, so the `public/cv/` copy can be tracked).
 - CV on the site: a "CV" button in the header and a CV section (hidden automatically if the PDF is missing). If the CV changes, rebuild both PDFs and keep the phone number out of `public/cv/`.
 - Portrait: sent to fal.ai once (outfit edit and background removal, owner approved), used briefly in the hero, then removed at the owner's request. The hero is now text only. `FAL_KEY` is no longer needed by the site.
 
@@ -37,7 +37,7 @@ Last updated: 2026-11-29 (evening). Source of truth for requirements is `SPEC.md
 
 ## Open items (owner)
 1. Optional: buy a custom domain and connect it (then update `NEXT_PUBLIC_SITE_URL`).
-2. Optional: a nicer free alias such as `kaandemiroglu.vercel.app` for the site link used in the CV.
+2. Optional: tidy up the extra alias `kaandemiroglu.vercel.app` if it is not wanted (Vercel project domains).
 3. Exact names and roles for the basketball club and the GDG chapter (`src/data/communities.ts`, set `confirmed: true`).
 4. Review the project texts and screenshots; add personal-contribution wording per project if wanted; confirm Hale Cabbar is fine with her screenshot. Screenshots for the in-development projects are still missing.
 5. Any work experience or certificates (`src/data/experience.ts`).
