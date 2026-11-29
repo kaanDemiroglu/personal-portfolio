@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/* Design tokens (provisional until the Elias hero template is added). */
+:root {
+  --cream: #f4efe6;
+  --ink: #141210;
+  --ink-soft: #4a443d;
+  --accent: #ff5b1f;
+  --line: rgba(20, 18, 16, 0.14);
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --font-display: var(--font-inter);
+  --font-sans: var(--font-figtree);
+  --font-mono: var(--font-plex-mono);
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-figtree), system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hero: outlined display name, ink-splash intro, spotlight fill. */
+.outline-text {
+  /* Stroke is painted under a cream fill so the font's overlapping contours stay hidden. */
+  color: var(--cream);
+  -webkit-text-stroke: clamp(3px, 0.4vw, 5px) var(--ink);
+  paint-order: stroke fill;
+}
+
+.ink-fill {
+  color: var(--accent);
+  -webkit-text-stroke: 0;
+  -webkit-mask-image: radial-gradient(
+    circle 170px at var(--mx, -400px) var(--my, -400px),
+    #000 0%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle 170px at var(--mx, -400px) var(--my, -400px),
+    #000 0%,
+    transparent 100%
+  );
+}
+
+@media (pointer: coarse) {
+  .ink-fill {
+    display: none;
+  }
+}
+
+@keyframes ink-reveal {
+  from {
+    clip-path: circle(150% at 50% 58%);
+  }
+  to {
+    clip-path: circle(0% at 50% 58%);
+    visibility: hidden;
+  }
+}
+
+.ink-splash {
+  animation: ink-reveal 1.3s cubic-bezier(0.7, 0, 0.2, 1) 0.2s forwards;
+}
+
+.ink-splash-accent {
+  animation: ink-reveal 1.3s cubic-bezier(0.7, 0, 0.2, 1) 0.32s forwards;
+}

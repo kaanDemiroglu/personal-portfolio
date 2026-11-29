@@ -1,0 +1,127 @@
+import type { Locale } from "@/data/types";
+
+const en = {
+  meta: {
+    title: "Kaan Demiroğlu | Software Engineering Student",
+    description:
+      "Portfolio of Kaan Demiroğlu, a third-year Software Engineering student at Yaşar University in İzmir. Web development, e-commerce and AI automation.",
+  },
+  nav: {
+    label: "Main navigation",
+    skip: "Skip to content",
+    switchLabel: "Türkçe",
+    about: "About",
+    skills: "Skills",
+    projects: "Projects",
+    education: "Education",
+    experience: "Experience",
+    cv: "CV",
+    contact: "Contact",
+  },
+  hero: {
+    role: "Software Engineering student",
+    noteLabel: "Currently working on",
+    note: "this portfolio site.",
+    portraitAlt: "Portrait of Kaan Demiroğlu",
+  },
+  about: {
+    heading: "About",
+    p1: "I'm a third-year Software Engineering student at Yaşar University in İzmir, Türkiye. I work on web development, e-commerce and AI automation.",
+    p2: "I write Java, C and C++ by hand. For TypeScript, Next.js, Tailwind CSS, Swift and Kotlin I use AI-assisted development, and I say so openly. This site is built that way too.",
+    p3: "My English is at B2 level.",
+  },
+  skills: {
+    heading: "Skills",
+    handLabel: "Written by hand",
+    aiLabel: "Built with AI-assisted development",
+    aiNote: "Projects in these stacks were built with AI assistance. The dashed outline marks them.",
+    focusLabel: "Areas I work in",
+  },
+  projects: {
+    heading: "Projects",
+    prev: "Previous project",
+    next: "Next project",
+    viewRepo: "View repository",
+  },
+  education: { heading: "Education" },
+  experience: { heading: "Experience" },
+  cv: {
+    heading: "CV",
+    text: "A one-page summary of my education, projects and skills.",
+    download: "Download CV (PDF)",
+  },
+  contact: {
+    heading: "Contact",
+    intro: "Email is the fastest way to reach me.",
+    elsewhere: "Find me online",
+    github: "GitHub",
+    linkedin: "LinkedIn",
+  },
+  footer: { rights: "Kaan Demiroğlu" },
+};
+
+const tr: typeof en = {
+  meta: {
+    title: "Kaan Demiroğlu | Yazılım Mühendisliği Öğrencisi",
+    description:
+      "Yaşar Üniversitesi Yazılım Mühendisliği 3. sınıf öğrencisi Kaan Demiroğlu'nun portföyü. Web geliştirme, e-ticaret ve yapay zeka otomasyonu.",
+  },
+  nav: {
+    label: "Ana gezinme",
+    skip: "İçeriğe geç",
+    switchLabel: "English",
+    about: "Hakkımda",
+    skills: "Beceriler",
+    projects: "Projeler",
+    education: "Eğitim",
+    experience: "Deneyim",
+    cv: "Özgeçmiş",
+    contact: "İletişim",
+  },
+  hero: {
+    role: "Yazılım Mühendisliği öğrencisi",
+    noteLabel: "Şu an üzerinde çalıştığım",
+    note: "bu portföy sitesi.",
+    portraitAlt: "Kaan Demiroğlu portresi",
+  },
+  about: {
+    heading: "Hakkımda",
+    p1: "İzmir'de Yaşar Üniversitesi Yazılım Mühendisliği 3. sınıf öğrencisiyim. Web geliştirme, e-ticaret ve yapay zeka otomasyonu üzerinde çalışıyorum.",
+    p2: "Java, C ve C++ kodunu kendim yazıyorum. TypeScript, Next.js, Tailwind CSS, Swift ve Kotlin için yapay zeka destekli geliştirme kullanıyorum ve bunu açıkça söylüyorum. Bu site de böyle yapıldı.",
+    p3: "İngilizce seviyem B2.",
+  },
+  skills: {
+    heading: "Beceriler",
+    handLabel: "Kendim yazdıklarım",
+    aiLabel: "Yapay zeka destekli geliştirmeyle yaptıklarım",
+    aiNote: "Bu teknolojilerdeki projeleri yapay zeka desteğiyle geliştirdim. Kesik çizgili çerçeve bunları gösterir.",
+    focusLabel: "Çalıştığım alanlar",
+  },
+  projects: {
+    heading: "Projeler",
+    prev: "Önceki proje",
+    next: "Sonraki proje",
+    viewRepo: "Depoyu görüntüle",
+  },
+  education: { heading: "Eğitim" },
+  experience: { heading: "Deneyim" },
+  cv: {
+    heading: "Özgeçmiş",
+    text: "Eğitimim, projelerim ve becerilerimin tek sayfalık özeti.",
+    download: "Özgeçmişi indir (PDF)",
+  },
+  contact: {
+    heading: "İletişim",
+    intro: "Bana ulaşmanın en hızlı yolu e-posta.",
+    elsewhere: "Beni internette bul",
+    github: "GitHub",
+    linkedin: "LinkedIn",
+  },
+  footer: { rights: "Kaan Demiroğlu" },
+};
+
+const messages: Record<Locale, typeof en> = { en, tr };
+
+export function t(locale: Locale) {
+  return messages[locale];
+}
