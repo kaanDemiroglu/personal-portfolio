@@ -23,13 +23,13 @@ Home, About Me, Skills, Projects, Education, Experience, CV / Resume, Contact, S
 - Skills (hand-written): Java, C, C++. Git, GitHub. Areas: web development, e-commerce, AI automation.
 - Skills built with AI-assisted development: TypeScript, Next.js, Tailwind, Swift, Kotlin. The site must say this honestly.
 - Communities: a basketball club; GDG (Google Developer Groups). Exact names/roles: to be confirmed by the owner.
-- Links: github.com/kaanDemiroglu, LinkedIn (from CV), email kaandemiroglu09@icloud.com.
+- Links: github.com/kaanDemiroglu, LinkedIn (from CV), email kdemiroglu09@gmail.com.
 - Phone: NOT published.
 - Experience: none verified yet. The section stays hidden until the owner provides entries.
 
 ## Projects
 Public: `secure-my-mac`, `dodge-the-blocks`.
-Private (description, tech, screenshots, personal contribution only; never source code): KONT'S website, Hale Cabbar coaching site, KONT'S ikas theme, Randevum, Prism AI. Each needs owner approval for what is shown.
+Private (description, tech, screenshots, personal contribution only; never source code): KONT'S website, KONT'S ikas theme, Randevum, Prism AI. Each needs owner approval for what is shown.
 Excluded for now: all Athlevo repositories (team project, contribution unverified).
 
 ## Content architecture
