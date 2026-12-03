@@ -59,34 +59,6 @@ export const projects: Project[] = [
     approved: true,
   },
   {
-    slug: "cabbarhale-website",
-    title: "Hale Cabbar coaching site",
-    tagline: {
-      en: "A website for an online fitness coach who works one-to-one with women.",
-      tr: "Kadınlarla birebir çalışan bir online fitness koçu için web sitesi.",
-    },
-    audience: {
-      en: "Women looking for personal online fitness coaching.",
-      tr: "Kişiye özel online fitness koçluğu arayan kadınlar.",
-    },
-    features: [
-      { en: "Five coaching packages, each with its own page", tr: "Her biri kendi sayfasına sahip beş koçluk paketi" },
-      { en: "Recipe e-book page and success stories", tr: "Tarif e-kitabı sayfası ve başarı hikâyeleri" },
-      { en: "Free guide sign-up form and a contact page", tr: "Ücretsiz rehber formu ve iletişim sayfası" },
-      { en: "Cookie consent and the required legal pages", tr: "Çerez onayı ve gerekli yasal sayfalar" },
-    ],
-    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    status: "released",
-    statusLabel: { en: "Live", tr: "Yayında" },
-    visibility: "private",
-    liveUrl: "https://cabbarhale-website.vercel.app",
-    image: {
-      src: "/projects/cabbarhale-website.jpg",
-      alt: { en: "Home page of the Hale Cabbar coaching site", tr: "Hale Cabbar koçluk sitesinin ana sayfası" },
-    },
-    approved: true,
-  },
-  {
     slug: "secure-my-mac",
     title: "secure-my-mac",
     tagline: {

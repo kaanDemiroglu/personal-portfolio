@@ -3,7 +3,7 @@ import type { Localized } from "./types";
 export const profile = {
   name: "Kaan Demiroğlu",
   location: "İzmir, Türkiye",
-  email: "kaandemiroglu09@icloud.com",
+  email: "kdemiroglu09@gmail.com",
   // Phone is intentionally NOT published.
   links: {
     github: "https://github.com/kaanDemiroglu",
