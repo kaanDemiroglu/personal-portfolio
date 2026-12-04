@@ -12,6 +12,8 @@ export const skills: Skill[] = [
   { name: "Git", origin: "hand" },
   { name: "GitHub", origin: "hand" },
   { name: "TypeScript", origin: "ai-assisted" },
+  { name: "JavaScript", origin: "ai-assisted" },
+  { name: "React", origin: "ai-assisted" },
   { name: "Next.js", origin: "ai-assisted" },
   { name: "Tailwind CSS", origin: "ai-assisted" },
   { name: "Swift", origin: "ai-assisted" },
@@ -21,5 +23,6 @@ export const skills: Skill[] = [
 export const focusAreas: Localized[] = [
   { tr: "Web geliştirme", en: "Web development" },
   { tr: "E-ticaret", en: "E-commerce" },
-  { tr: "Yapay zeka otomasyonu", en: "AI automation" },
+  { tr: "Mobil uygulama geliştirme (iOS ve Android)", en: "Mobile app development (iOS and Android)" },
+  { tr: "Yapay zeka ajanlarıyla geliştirme", en: "AI agent-based development" },
 ];

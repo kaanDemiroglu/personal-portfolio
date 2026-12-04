@@ -20,11 +20,11 @@ Home, About Me, Skills, Projects, Education, Experience, CV / Resume, Contact, S
 ## Verified content (source: owner's CV + answers, 2026-11-29)
 - Name: Kaan Demiroğlu. Location: İzmir, Türkiye.
 - Education: Yaşar University, B.Sc. Software Engineering, 3rd year. English B2.
-- Skills (hand-written): Java, C, C++. Git, GitHub. Areas: web development, e-commerce, AI automation.
-- Skills built with AI-assisted development: TypeScript, Next.js, Tailwind, Swift, Kotlin. The site must say this honestly.
+- Skills (hand-written): Java, C, C++. Git, GitHub. Areas: web development, e-commerce, mobile app development (iOS and Android), AI agent-based development.
+- Skills built with AI-assisted development: TypeScript, JavaScript, React, Next.js, Tailwind, Swift, Kotlin. The site must say this honestly.
 - Communities: a basketball club; GDG (Google Developer Groups). Exact names/roles: to be confirmed by the owner.
 - Links: github.com/kaanDemiroglu, LinkedIn (from CV), email kdemiroglu09@gmail.com.
-- Phone: NOT published.
+- Phone: not shown in the site text; included in the public CV PDFs (owner decision, 2026-12-04).
 - Experience: none verified yet. The section stays hidden until the owner provides entries.
 
 ## Projects

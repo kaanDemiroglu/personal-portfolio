@@ -4,7 +4,7 @@ import { t } from "@/i18n/messages";
 import { cvPath, hasCv } from "@/lib/site";
 import { Section } from "./Section";
 
-/** Hidden until an approved CV (without phone number) is placed in public/cv/. */
+/** Hidden until an approved CV is placed in public/cv/. */
 export function CvSection({ locale }: { locale: Locale }) {
   if (!hasCv(locale)) return null;
   const m = t(locale).cv;
