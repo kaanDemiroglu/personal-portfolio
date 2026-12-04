@@ -7,7 +7,7 @@ export const profile = {
   // Phone is intentionally NOT published.
   links: {
     github: "https://github.com/kaanDemiroglu",
-    linkedin: "https://www.linkedin.com/in/kaan-demiro%C4%9Flu-44bb95375/", // from the CV
+    linkedin: "https://www.linkedin.com/in/kaandemiroglu/",
   },
   headline: {
     tr: "Yazılım Mühendisliği öğrencisi",
