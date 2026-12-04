@@ -89,7 +89,7 @@ Content is data, so most changes touch one file:
 
 - Only verified content is published. Anything unconfirmed stays hidden behind an `approved` or `confirmed` flag.
 - Private projects show an approved description, the tech, a live link if there is one and a screenshot. Their source code is never shown.
-- My phone number is never published. The CV files in `public/cv/` do not contain it.
+- The site text does not show my phone number. The CV PDFs in `public/cv/` do include it, by my decision.
 - Secrets, the private CV and private reference notes are git-ignored.
 
 ## Deployment

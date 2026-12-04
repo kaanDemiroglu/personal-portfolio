@@ -4,7 +4,7 @@ const en = {
   meta: {
     title: "Kaan Demiroğlu | Software Engineering Student",
     description:
-      "Portfolio of Kaan Demiroğlu, a third-year Software Engineering student at Yaşar University in İzmir. Web development, e-commerce and AI automation.",
+      "Portfolio of Kaan Demiroğlu, a third-year Software Engineering student at Yaşar University in İzmir. Web, e-commerce, mobile and AI agent-based development.",
   },
   nav: {
     label: "Main navigation",
@@ -29,8 +29,8 @@ const en = {
   },
   about: {
     heading: "About",
-    p1: "I'm a third-year Software Engineering student at Yaşar University in İzmir, Türkiye. I work on web development, e-commerce and AI automation.",
-    p2: "I write Java, C and C++ by hand. For TypeScript, Next.js, Tailwind CSS, Swift and Kotlin I use AI-assisted development, and I say so openly. This site is built that way too.",
+    p1: "I'm a third-year Software Engineering student at Yaşar University in İzmir, Türkiye. I work on web development, e-commerce, iOS and Android apps, and AI agent-based development.",
+    p2: "I write Java, C and C++ by hand. For TypeScript, JavaScript, React, Next.js, Tailwind CSS, Swift and Kotlin I use AI agents such as Claude Code, Codex and Gemini: I prompt, review and test, and I say so openly. This site is built that way too.",
     p3: "My English is at B2 level.",
   },
   skills: {
@@ -77,7 +77,7 @@ const tr: typeof en = {
   meta: {
     title: "Kaan Demiroğlu | Yazılım Mühendisliği Öğrencisi",
     description:
-      "Yaşar Üniversitesi Yazılım Mühendisliği 3. sınıf öğrencisi Kaan Demiroğlu'nun portföyü. Web geliştirme, e-ticaret ve yapay zeka otomasyonu.",
+      "Yaşar Üniversitesi Yazılım Mühendisliği 3. sınıf öğrencisi Kaan Demiroğlu'nun portföyü. Web, e-ticaret, mobil ve yapay zeka ajanlarıyla geliştirme.",
   },
   nav: {
     label: "Ana gezinme",
@@ -102,8 +102,8 @@ const tr: typeof en = {
   },
   about: {
     heading: "Hakkımda",
-    p1: "İzmir'de Yaşar Üniversitesi Yazılım Mühendisliği 3. sınıf öğrencisiyim. Web geliştirme, e-ticaret ve yapay zeka otomasyonu üzerinde çalışıyorum.",
-    p2: "Java, C ve C++ kodunu kendim yazıyorum. TypeScript, Next.js, Tailwind CSS, Swift ve Kotlin için yapay zeka destekli geliştirme kullanıyorum ve bunu açıkça söylüyorum. Bu site de böyle yapıldı.",
+    p1: "İzmir'de Yaşar Üniversitesi Yazılım Mühendisliği 3. sınıf öğrencisiyim. Web geliştirme, e-ticaret, iOS ve Android uygulamaları ve yapay zeka ajanlarıyla geliştirme üzerinde çalışıyorum.",
+    p2: "Java, C ve C++ kodunu kendim yazıyorum. TypeScript, JavaScript, React, Next.js, Tailwind CSS, Swift ve Kotlin için Claude Code, Codex ve Gemini gibi yapay zeka ajanları kullanıyorum: prompt yazıyor, inceliyor, test ediyorum ve bunu açıkça söylüyorum. Bu site de böyle yapıldı.",
     p3: "İngilizce seviyem B2.",
   },
   skills: {

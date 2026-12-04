@@ -13,7 +13,7 @@ export const cvPath = (locale: Locale) =>
 
 const exists = (publicPath: string) => existsSync(join(process.cwd(), "public", publicPath));
 
-/** Approved CV copies (without phone number) in public/cv/. A language without its file hides the CV UI. */
+/** Owner-approved CV files in public/cv/. A language without its file hides the CV UI. */
 export const hasCv = (locale: Locale) => exists(cvPath(locale));
 
 /** Sections that actually have content, in page order. Empty sections stay hidden. */
