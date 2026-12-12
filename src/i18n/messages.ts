@@ -25,12 +25,12 @@ const en = {
   hero: {
     role: "Software Engineering student",
     noteLabel: "Currently working on",
-    note: "this portfolio site.",
+    note: "iOS and Android apps, and PRISM AI.",
   },
   about: {
     heading: "About",
     p1: "I'm a third-year Software Engineering student at Yaşar University in İzmir, Türkiye. I work on web development, e-commerce, iOS and Android apps, and AI agent-based development.",
-    p2: "I write Java, C and C++ by hand. For TypeScript, JavaScript, React, Next.js, Tailwind CSS, Swift and Kotlin I use AI agents such as Claude Code, Codex and Gemini: I prompt, review and test, and I say so openly. This site is built that way too.",
+    p2: "I make the architecture and technology decisions in my projects myself and define the requirements. I write Java, C, C++ and MySQL by hand. For TypeScript, JavaScript, React, Next.js, Tailwind CSS, Swift and Kotlin I use AI agents such as Claude Code, Codex and Gemini: I prompt, review and test, and I say so openly. This site is built that way too.",
     p3: "My English is at B2 level.",
   },
   skills: {
@@ -98,12 +98,12 @@ const tr: typeof en = {
   hero: {
     role: "Yazılım Mühendisliği öğrencisi",
     noteLabel: "Şu an üzerinde çalıştığım",
-    note: "bu portföy sitesi.",
+    note: "iOS ve Android uygulamaları ile PRISM AI.",
   },
   about: {
     heading: "Hakkımda",
     p1: "İzmir'de Yaşar Üniversitesi Yazılım Mühendisliği 3. sınıf öğrencisiyim. Web geliştirme, e-ticaret, iOS ve Android uygulamaları ve yapay zeka ajanlarıyla geliştirme üzerinde çalışıyorum.",
-    p2: "Java, C ve C++ kodunu kendim yazıyorum. TypeScript, JavaScript, React, Next.js, Tailwind CSS, Swift ve Kotlin için Claude Code, Codex ve Gemini gibi yapay zeka ajanları kullanıyorum: prompt yazıyor, inceliyor, test ediyorum ve bunu açıkça söylüyorum. Bu site de böyle yapıldı.",
+    p2: "Projelerimde mimari ve teknoloji kararlarını kendim alıyor, gereksinimleri tanımlıyorum. Java, C, C++ ve MySQL kodunu kendim yazıyorum. TypeScript, JavaScript, React, Next.js, Tailwind CSS, Swift ve Kotlin için Claude Code, Codex ve Gemini gibi yapay zeka ajanları kullanıyorum: prompt yazıyor, inceliyor, test ediyorum ve bunu açıkça söylüyorum. Bu site de böyle yapıldı.",
     p3: "İngilizce seviyem B2.",
   },
   skills: {
