@@ -31,6 +31,35 @@ export type Project = {
 // No source code, keys or business data. Athlevo repositories are excluded on purpose (team project).
 export const projects: Project[] = [
   {
+    slug: "randevum-app",
+    title: "Randevum",
+    tagline: {
+      en: "A web app where a business creates its own online booking page, so customers can book a time slot.",
+      tr: "Bir işletmenin kendi online randevu sayfasını oluşturduğu, müşterilerin saat seçip randevu aldığı web uygulaması.",
+    },
+    audience: {
+      en: "Small businesses such as barbers, beauty salons and sports fields, and their customers.",
+      tr: "Berber, güzellik salonu ve halı saha gibi küçük işletmeler ve müşterileri.",
+    },
+    features: [
+      { en: "Customers find a business and book a time without creating an account", tr: "Müşteri işletmeyi bulur ve hesap açmadan saat alır" },
+      { en: "Services with optional prices, weekly working hours and days off", tr: "İsteğe bağlı fiyatlı hizmetler, haftalık çalışma saatleri ve kapalı günler" },
+      { en: "Double bookings are prevented", tr: "Çift randevu engellenir" },
+      { en: "Business panel to see and cancel bookings and message customers on WhatsApp", tr: "Randevuları görme, iptal etme ve müşteriye WhatsApp'tan yazma paneli" },
+      { en: "Business profile with photos, password reset and account deletion", tr: "Fotoğraflı işletme profili, şifre sıfırlama ve hesap silme" },
+    ],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Vitest"],
+    status: "released",
+    statusLabel: { en: "Live", tr: "Yayında" },
+    visibility: "private",
+    liveUrl: "https://getrandevum.com",
+    image: {
+      src: "/projects/randevum-app.jpg",
+      alt: { en: "Home page of Randevum", tr: "Randevum ana sayfası" },
+    },
+    approved: true,
+  },
+  {
     slug: "konts-website",
     title: "KONT'S website",
     tagline: {
@@ -109,33 +138,6 @@ export const projects: Project[] = [
     statusLabel: { en: "Playable locally, not online yet", tr: "Yerelde oynanıyor, henüz çevrimiçi değil" },
     visibility: "public",
     repoUrl: "https://github.com/kaanDemiroglu/dodge-the-blocks",
-    approved: true,
-  },
-  {
-    slug: "randevum-app",
-    title: "Randevum",
-    tagline: {
-      en: "A web app where a business creates its own online booking page, so customers can book a time slot.",
-      tr: "Bir işletmenin kendi online randevu sayfasını oluşturduğu, müşterilerin saat seçip randevu aldığı web uygulaması.",
-    },
-    audience: {
-      en: "Small businesses such as barbers, beauty salons and sports fields.",
-      tr: "Berber, güzellik salonu ve halı saha gibi küçük işletmeler.",
-    },
-    features: [
-      { en: "Business sign-up, login and first-time setup (done)", tr: "İşletme kaydı, girişi ve ilk kurulum (tamam)" },
-      { en: "Services, weekly working hours and days off (done)", tr: "Hizmetler, haftalık çalışma saatleri ve kapalı günler (tamam)" },
-      { en: "Availability engine that prevents double bookings (in progress)", tr: "Çift randevuyu engelleyen müsaitlik motoru (sürüyor)" },
-      { en: "Public booking page for customers (not started)", tr: "Müşteriler için herkese açık randevu sayfası (başlanmadı)" },
-    ],
-    caveat: {
-      en: "There is no public demo yet.",
-      tr: "Henüz herkese açık bir demo yok.",
-    },
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Vitest"],
-    status: "in-development",
-    statusLabel: { en: "Phase 3 in progress", tr: "3. faz sürüyor" },
-    visibility: "private",
     approved: true,
   },
   {
