@@ -166,6 +166,32 @@ export const projects: Project[] = [
     approved: true,
   },
   {
+    slug: "mobile-apps",
+    title: "iOS & Android apps",
+    tagline: {
+      en: "Mobile apps for real users, on iOS and Android.",
+      tr: "Gerçek kullanıcılara yönelik iOS ve Android mobil uygulamaları.",
+    },
+    audience: {
+      en: "People who will use the apps on an iPhone or an Android phone.",
+      tr: "Uygulamaları iPhone veya Android telefonda kullanacak kişiler.",
+    },
+    features: [
+      { en: "App configuration", tr: "Uygulama yapılandırması" },
+      { en: "Core integrations such as notifications and sign-in", tr: "Bildirim ve oturum açma gibi temel entegrasyonlar" },
+      { en: "End-to-end testing", tr: "Uçtan uca test" },
+    ],
+    caveat: {
+      en: "Still being developed, not released yet.",
+      tr: "Geliştirme sürüyor, henüz yayınlanmadı.",
+    },
+    tech: ["Swift", "SwiftUI", "Kotlin"],
+    status: "in-development",
+    statusLabel: { en: "In development", tr: "Geliştiriliyor" },
+    visibility: "private",
+    approved: true,
+  },
+  {
     slug: "prism-ai",
     title: "PRISM AI",
     tagline: {
