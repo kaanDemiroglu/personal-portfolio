@@ -9,6 +9,7 @@ export const skills: Skill[] = [
   { name: "Java", origin: "hand" },
   { name: "C", origin: "hand" },
   { name: "C++", origin: "hand" },
+  { name: "MySQL", origin: "hand" },
   { name: "Git", origin: "hand" },
   { name: "GitHub", origin: "hand" },
   { name: "TypeScript", origin: "ai-assisted" },
